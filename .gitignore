@@ -1,0 +1,53 @@
+# --- Python Bytecode & Cache ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# --- Virtual Environments ---
+.venv/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# --- Project Specific Data ---
+uploads/*
+!uploads/.gitkeep
+outputs/*
+!outputs/.gitkeep
+models/*
+!models/.gitkeep
+
+# --- Temporary & Logging Files ---
+*.log
+out.txt
+summary.txt
+summary_results.txt
+.DS_Store
+Thumbs.db
+
+# --- Executables & Packages ---
+*.exe
+*.dll
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# --- Media & Documents (Ignored to keep repo light) ---
+*.mp3
+*.wav
+*.mp4
+*.m4a
+*.pptx
+*.pdf
+*.zip
+*.tar.gz
+
+# --- IDE Configs ---
+.vscode/
+.idea/
+*.swp
+*.swo

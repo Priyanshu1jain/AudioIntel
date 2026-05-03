@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AudioIntel | Multimodal Audio Intelligence</title>
+    <link rel="shortcut icon" href="/static/audio_logomain.jpeg" type="image/x-icon">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+    <div class="top-left-logo">
+        <img src="/static/audio_logomain.jpeg" alt="AudioIntel Logo">
+    </div>
+
+    <div class="container">
+        <header>
+            <img src="/static/audio_logo.jpeg" alt="AudioIntel Logo" class="main-logo-img">
+            <p class="subtitle">Multimodal Audio Intelligence Pipeline</p>
+        </header>
+
+        <main class="main-card">
+            <div class="upload-area" id="drop-zone">
+                <i class="fa-solid fa-microphone-lines mic-icon"></i>
+                <p>Choose an audio file or drag it here</p>
+                <input type="file" id="audio-input" accept="audio/*" hidden>
+            </div>
+
+            <div class="controls-row">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="llm-toggle" checked>
+                    <span class="checkmark"></span>
+                    Enable LLM Reasoning (Detailed Summary)
+                </label>
+                <button class="btn-analyze" id="analyze-btn">Analyze Audio</button>
+            </div>
+        </main>
+
+        <div class="loader-container" id="loader" style="display: none;">
+            <div class="spinner"></div>
+            <p>Processing Audio Intelligence...</p>
+        </div>
+
+        <section class="results-container" id="results" style="display: none;">
+            <div class="result-card full-width">
+                <h3><i class="fa-solid fa-triangle-exclamation"></i> Urgency & Summary</h3>
+                <div id="urgency-badge" class="urgency-badge">...</div>
+                <p id="llm-summary" class="summary-text">...</p>
+            </div>
+            
+            <div class="result-card">
+                <h3><i class="fa-solid fa-quote-left"></i> Transcript</h3>
+                <p id="transcript-text">...</p>
+            </div>
+
+            <div class="result-card">
+                <h3><i class="fa-solid fa-face-smile"></i> Emotion</h3>
+                <p id="emotion-text">...</p>
+            </div>
+
+            <div class="result-card full-width">
+                <h3><i class="fa-solid fa-wave-square"></i> Environment Events</h3>
+                <p id="events-text">...</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
